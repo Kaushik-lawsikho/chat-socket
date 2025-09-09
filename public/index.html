@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Realtime Chat POC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">TangyChat</div>
+        <div class="status" id="status">Connected</div>
+      </header>
+
+      <main class="chat">
+        <aside class="sidebar">
+          <div class="you-card">
+            <div class="avatar" id="me-avatar"></div>
+            <div class="you-meta">
+              <div class="you-name" id="you-name">You</div>
+              <div class="you-id" id="you-id"></div>
+            </div>
+          </div>
+          <div class="tips">
+            <strong>Tips</strong>
+            <ul>
+              <li>Messages are live across all open tabs.</li>
+              <li>Set your display name below.</li>
+              <li>No persistence; this is a POC.</li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="inbox" id="inbox"></section>
+      </main>
+
+      <footer class="composer">
+        <input id="name" class="name" type="text" placeholder="Your name (optional)" maxlength="40" />
+        <input id="message" class="message" type="text" placeholder="Type a tangy message..." maxlength="1000" />
+        <button id="send" class="send" aria-label="Send">➤</button>
+      </footer>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/script.js"></script>
+  </body>
+  </html>
+
+
